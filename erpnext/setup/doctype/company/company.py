@@ -333,6 +333,11 @@ class Company(NestedSet):
 			frappe.db.get_value("Account", {"company": self.name, "account_type": "Payable", "is_group": 0}),
 		)
 
+		self.db_set(
+			"default_inventory_account",
+			frappe.db.get_value("Account", {"company": self.name, "account_type": "Stock", "is_group": 0}),
+		)
+
 	def create_default_departments(self):
 		records = [
 			# Department
