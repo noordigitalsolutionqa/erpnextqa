@@ -166,7 +166,7 @@ class StockController(AccountsController):
 			or provisional_accounting_for_non_stock_items
 			or is_asset_pr
 		):
-			warehouse_account = get_warehouse_account_map(self.company)
+			warehouse_account = get_warehouse_account_map(self.company, skip_random=True)
 
 			if self.docstatus == 1:
 				if not gl_entries:
@@ -542,7 +542,7 @@ class StockController(AccountsController):
 
 	def get_gl_entries(self, warehouse_account=None, default_expense_account=None, default_cost_center=None):
 		if not warehouse_account:
-			warehouse_account = get_warehouse_account_map(self.company)
+			warehouse_account = get_warehouse_account_map(self.company, skip_random=True)
 
 		sle_map = self.get_stock_ledger_details()
 		voucher_details = self.get_voucher_details(default_expense_account, default_cost_center, sle_map)
